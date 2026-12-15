@@ -4,4 +4,5 @@ __pycache__/
 .pytest_cache/
 results/score_public.json
 submission/*.mp4
+submission/demo-visible.txt
 .DS_Store
