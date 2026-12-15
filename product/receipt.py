@@ -24,7 +24,11 @@ def parse(blocks: list[dict]) -> dict:
             except ValueError:
                 if "▒" in raw:
                     continue
-                value = raw                      # giữ nguyên chuỗi gốc để không mất thông tin
+                for fmt in ("%d-%m-%Y", "%Y-%m-%d"):
+                    try:
+                        value = datetime.strptime(raw, fmt).date().isoformat(); break
+                    except ValueError:
+                        value = raw
             out["delivered_date"], out["date_bbox"] = value, list(b["bbox"])
     out["ask_back"] = out["delivered_date"] is None
     return out

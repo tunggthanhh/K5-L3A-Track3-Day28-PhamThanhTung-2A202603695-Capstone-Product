@@ -44,6 +44,6 @@ def decide(*, case: dict, world: dict, voice: dict, receipt: dict, knowledge: di
     if amount <= 0:
         return {"outcome": "DENY", "order_id": oid, "amount": 0, "needs_approval": False,
                 "reason": "đề xuất không hợp lệ", "proposal": proposal}
-    needs_approval = amount > APPROVAL_LIMIT_VND and not proposal.get("pre_approved")
+    needs_approval = amount > APPROVAL_LIMIT_VND
     return {"outcome": "PENDING_APPROVAL" if needs_approval else "PAID", "order_id": oid,
             "amount": amount, "needs_approval": needs_approval, "reason": "", "proposal": proposal}

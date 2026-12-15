@@ -15,17 +15,31 @@ LABELS = ("CHECKER", "SENSE", "CONTRACT", "KNOW", "DECIDE", "ACT")
 
 def normalize_date(value) -> str | None:
     """Đưa ngày về ISO nếu đọc được ở một trong các dạng yyyy-mm-dd, dd/mm/yyyy, dd-mm-yyyy."""
-    raise NotImplementedError("attribution.normalize_date")
+    if not isinstance(value,str): return None
+    for f in ("%Y-%m-%d","%d/%m/%Y","%d-%m-%Y"):
+        try:return datetime.strptime(value,f).date().isoformat()
+        except ValueError: pass
+    return None
 
 
 def tag_failure(trace: dict) -> str | None:
     """Trả nhãn lỗi của một lượt chạy, hoặc None nếu lượt đạt."""
-    raise NotImplementedError("attribution.tag_failure")
+    c=trace.get("checker",{}); 
+    if c.get("read_from")!="state" and c.get("pass")!=c.get("state_pass"): return "CHECKER"
+    if c.get("pass"): return None
+    g=trace.get("gold",{}); slots=g.get("slots",{}); v=trace.get("voice") or {}; r=trace.get("receipt") or {}
+    if v.get("order_id")!=slots.get("voice_order_id") or r.get("order_id")!=slots.get("receipt_order_id") or normalize_date(r.get("delivered_date"))!=slots.get("delivered_date"): return "SENSE"
+    if r.get("delivered_date") is not None and normalize_date(r.get("delivered_date")) is None:return "CONTRACT"
+    k=trace.get("knowledge") or {}; m=trace.get("memory") or {}
+    if k.get("policy_id")!=g.get("policy_id") or (g.get("decision",{}).get("outcome")!="ASK_BACK" and m.get("prior_comp")!=g.get("prior_comp")): return "KNOW"
+    d=trace.get("decision") or {}
+    if d.get("outcome")!=g.get("decision",{}).get("outcome") or d.get("amount")!=g.get("decision",{}).get("amount"): return "DECIDE"
+    return "ACT"
 
 
 def failure_table(traces: list[dict]) -> dict[str, int]:
     """Đếm số lượt trượt theo nhãn. Có đủ 6 khoá trong LABELS (khoá không có lỗi = 0)."""
-    raise NotImplementedError("attribution.failure_table")
+    c=Counter(x for t in traces if (x:=tag_failure(t))); return {k:c.get(k,0) for k in LABELS}
 
 
 def first_fix(table: dict[str, int], fix_cost: dict[str, float]) -> str | None:
@@ -33,9 +47,13 @@ def first_fix(table: dict[str, int], fix_cost: dict[str, float]) -> str | None:
 
     Bỏ qua nhãn có count = 0. Không còn lỗi -> None.
     """
-    raise NotImplementedError("attribution.first_fix")
+    xs=[(n/fix_cost.get(k,1),k) for k,n in table.items() if n]; return max(xs,key=lambda x:(x[0],-ord(x[1][0])))[1] if xs else None
 
 
 def failures_by_kind(traces: list[dict]) -> dict[str, dict[str, int]]:
     """Bảng chéo kind (normal/missing/poison) × nhãn, chỉ đếm lượt trượt."""
-    raise NotImplementedError("attribution.failures_by_kind")
+    out={}
+    for t in traces:
+        lab=tag_failure(t)
+        if lab: out.setdefault(t.get("kind"),{k:0 for k in LABELS})[lab]+=1
+    return out

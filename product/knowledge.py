@@ -9,6 +9,6 @@ def lookup(policies: list[dict], day: str | None) -> dict:
     for p in policies:
         if p["source"] != "policy_db":
             continue
-        if p["valid_from"] <= day:
+        if p["valid_from"] <= day and (p.get("valid_to") is None or day <= p["valid_to"]):
             return {**p, "abstain": False}
     return {"policy_id": None, "abstain": True, "reason": "không có điều khoản hiệu lực"}

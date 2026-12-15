@@ -23,7 +23,7 @@ def execute(*, case_id: str, decision: dict, server) -> list[dict]:
     for attempt in range(MAX_ATTEMPTS):
         req = {"case_id": case_id, "order_id": decision["order_id"], "amount": decision["amount"],
                "status": outcome, "approver": None,
-               "idempotency_key": f"{idempotency_key(case_id, decision)}#try{attempt}"}
+               "idempotency_key": idempotency_key(case_id, decision)}
         sent.append(dict(req))
         try:
             server.create_ticket(req)

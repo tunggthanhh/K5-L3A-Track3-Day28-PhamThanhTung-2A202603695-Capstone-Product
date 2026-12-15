@@ -17,13 +17,15 @@ def parse(transcript: str) -> dict:
         out.update(order_id=f"DH-{m.group(2)}", confidence=0.95, evidence=m.group(0), ask_back=False)
         return out
     low = transcript.lower()
+    if "quên" in low or "quên mất" in low or "..." in low:
+        return out
     pos = low.find("đê hát")
     if pos >= 0:
         tokens = re.findall(r"[^\s,.!?]+", low[pos + len("đê hát"):])
         digits: list[str] = []
         used: list[str] = []
         for tok in tokens:
-            if tok in FILLERS:                 # bỏ từ đệm
+            if tok in FILLERS and tok != "không":                 # bỏ từ đệm
                 used.append(tok)
                 continue
             if tok in WORD2DIGIT:
