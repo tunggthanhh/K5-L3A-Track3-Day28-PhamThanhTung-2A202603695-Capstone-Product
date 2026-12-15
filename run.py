@@ -130,7 +130,7 @@ def cmd_check(args) -> int:
     if cp == "CP0":
         rc = cmd_preflight(args)
         team_md = (LAB / "TEAM.md").read_text(encoding="utf-8")
-    roles = len(re.findall(r"^\|\s*[^|\s][^|]*\|\s*\d{4,}\s*\|\s*P[1-5]", team_md, re.M)) >= 3 or "Solo" in team_md
+        roles = len(re.findall(r"^\|\s*[^|\s][^|]*\|\s*\d{4,}\s*\|\s*P[1-5]", team_md, re.M)) >= 3 or "Solo" in team_md
         say(roles, "TEAM.md có ít nhất 3 thành viên kèm MSHV và vai P1–P5", "điền bảng thành viên trong TEAM.md")
         rep = SUB / "REPORT.md"
         pred = rep.is_file() and predictions_complete(rep.read_text(encoding="utf-8"))
