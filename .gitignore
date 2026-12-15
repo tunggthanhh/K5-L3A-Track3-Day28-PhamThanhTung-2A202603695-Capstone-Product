@@ -3,4 +3,5 @@ __pycache__/
 .venv/
 .pytest_cache/
 results/score_public.json
+submission/*.mp4
 .DS_Store

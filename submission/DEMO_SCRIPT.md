@@ -28,4 +28,4 @@ Tổng thời lượng: _(điền)_ phút. Người dẫn từng nhịp ghi tron
 ## Video dự phòng
 
 <!-- Link video quay nhịp 2 và nhịp 3 (Drive/YouTube không công khai...). -->
-https://drive.google.com/drive/u/0/folders/1a0lUY4zgPUxD3xThWvXtaLhrR741jQFn
+https://drive.google.com/file/d/1pUMif3rvuTBztTLEcYs-gEibNoyPlM69/view
