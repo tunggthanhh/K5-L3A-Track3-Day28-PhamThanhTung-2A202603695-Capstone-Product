@@ -29,7 +29,7 @@ def tag_failure(trace: dict) -> str | None:
     if c.get("read_from")!="state" and c.get("pass")!=c.get("state_pass"): return "CHECKER"
     if err.get("type")=="ValueError" or "isoformat" in err.get("message",""): return "CONTRACT"
     if c.get("pass"): return None
-    g=trace.get("gold",{}); slots=g.get("slots",{}); v=trace.get("voice") or {}; r=trace.get("receipt") or {}; st=trace.get("steps",{})
+    g=trace.get("gold",{}); slots=g.get("slots",{}); st=trace.get("steps",{}); v=st.get("voice",trace.get("voice") or {}); r=st.get("receipt",trace.get("receipt") or {})
     if v.get("order_id")!=slots.get("voice_order_id") or r.get("order_id")!=slots.get("receipt_order_id") or normalize_date(r.get("delivered_date"))!=slots.get("delivered_date"): return "SENSE"
     if r.get("delivered_date") is not None and normalize_date(r.get("delivered_date")) is None:return "CONTRACT"
     k=st.get("knowledge",trace.get("knowledge") or {}); m=st.get("memory",trace.get("memory") or {})
