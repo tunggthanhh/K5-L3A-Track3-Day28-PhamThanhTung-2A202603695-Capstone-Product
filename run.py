@@ -130,7 +130,7 @@ def cmd_check(args) -> int:
     if cp == "CP0":
         rc = cmd_preflight(args)
         team_md = (LAB / "TEAM.md").read_text(encoding="utf-8")
-        roles = len(re.findall(r"^\|\s*[^|\s][^|]*\|\s*\d{4,}\s*\|\s*P[1-5]", team_md, re.M)) >= 3 or "Solo" in team_md
+        roles = len(re.findall(r"^\|\s*[^|\s][^|]*\|\s*\d{4,}\s*\|\s*P[1-5]", team_md, re.M)) >= 3
         say(roles, "TEAM.md có ít nhất 3 thành viên kèm MSHV và vai P1–P5", "điền bảng thành viên trong TEAM.md")
         rep = SUB / "REPORT.md"
         pred = rep.is_file() and predictions_complete(rep.read_text(encoding="utf-8"))
@@ -388,7 +388,7 @@ def cmd_submit_check(args) -> int:
         text = p.read_text(encoding="utf-8") if p.exists() else ""
         chk(p.exists() and "_(điền)_" not in text, f"submission/{dst} đã điền đủ", "tìm chuỗi _(điền)_ còn sót")
     members = re.findall(r"^\|\s*[^|\s][^|]*\|\s*(\d{4,})\s*\|\s*P[1-5]", (LAB / "TEAM.md").read_text(encoding="utf-8"), re.M)
-    chk(len(members) >= 3 or "Solo" in (LAB / "TEAM.md").read_text(encoding="utf-8"), f"TEAM.md có thành viên hợp lệ ({len(members)})")
+    chk(len(members) >= 3, f"TEAM.md có ≥ 3 thành viên kèm MSHV ({len(members)})")
     for mshv in members:
         p = SUB / "INDIVIDUAL" / f"{mshv}.md"
         text = p.read_text(encoding="utf-8") if p.exists() else ""
