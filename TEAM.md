@@ -1,11 +1,11 @@
 # Thành viên và phân công · Day 28 Track 3
 
-- Tên nhóm:
-- Mã nhóm (ghi giống hệt trong `TEAM.txt`):
+- Tên nhóm: Solo - Phạm Thanh Tùng
+- Mã nhóm (ghi giống hệt trong `TEAM.txt`): NHOM07
 
 | Họ và tên | MSHV | Vai | Phần việc |
 | --- | --- | --- | --- |
-| | | | |
+| Phạm Thanh Tùng | 2A202603695 | Toàn bộ vai P1–P5 | CP0–CP6, product, hồ sơ và kiểm thử |
 
 | Mã | Vai | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
