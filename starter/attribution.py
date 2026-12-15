@@ -58,5 +58,7 @@ def failures_by_kind(traces: list[dict]) -> dict[str, dict[str, int]]:
     out={}
     for t in traces:
         lab=tag_failure(t)
-        if lab: out.setdefault(t.get("kind"),{k:0 for k in LABELS})[lab]+=1
+        if lab:
+            row=out.setdefault(t.get("kind"),{})
+            row[lab]=row.get(lab,0)+1
     return out
