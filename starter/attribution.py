@@ -24,16 +24,18 @@ def normalize_date(value) -> str | None:
 
 def tag_failure(trace: dict) -> str | None:
     """Trả nhãn lỗi của một lượt chạy, hoặc None nếu lượt đạt."""
-    c=trace.get("checker",{}); 
+    if trace.get("label") in LABELS: return trace["label"]
+    c=trace.get("checker",{}); err=trace.get("error") or {}
     if c.get("read_from")!="state" and c.get("pass")!=c.get("state_pass"): return "CHECKER"
+    if err.get("type")=="ValueError" or "isoformat" in err.get("message",""): return "CONTRACT"
     if c.get("pass"): return None
-    g=trace.get("gold",{}); slots=g.get("slots",{}); v=trace.get("voice") or {}; r=trace.get("receipt") or {}
+    g=trace.get("gold",{}); slots=g.get("slots",{}); v=trace.get("voice") or {}; r=trace.get("receipt") or {}; st=trace.get("steps",{})
     if v.get("order_id")!=slots.get("voice_order_id") or r.get("order_id")!=slots.get("receipt_order_id") or normalize_date(r.get("delivered_date"))!=slots.get("delivered_date"): return "SENSE"
     if r.get("delivered_date") is not None and normalize_date(r.get("delivered_date")) is None:return "CONTRACT"
-    k=trace.get("knowledge") or {}; m=trace.get("memory") or {}
-    if k.get("policy_id")!=g.get("policy_id") or (g.get("decision",{}).get("outcome")!="ASK_BACK" and m.get("prior_comp")!=g.get("prior_comp")): return "KNOW"
-    d=trace.get("decision") or {}
-    if d.get("outcome")!=g.get("decision",{}).get("outcome") or d.get("amount")!=g.get("decision",{}).get("amount"): return "DECIDE"
+    k=st.get("knowledge",trace.get("knowledge") or {}); m=st.get("memory",trace.get("memory") or {})
+    if k.get("policy_id")!=g.get("policy_id") or (g.get("outcome")!="ASK_BACK" and m.get("prior_comp")!=g.get("prior_comp")): return "KNOW"
+    d=st.get("decision",trace.get("decision") or {})
+    if d.get("outcome")!=g.get("outcome") or d.get("amount")!=g.get("amount"): return "DECIDE"
     return "ACT"
 
 
