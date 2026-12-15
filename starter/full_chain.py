@@ -49,4 +49,5 @@ def summarize_runs(traces: list[dict]) -> dict:
     bk={}
     for k,(p,n) in kinds.items():
         cases={t["case_id"] for t in traces if t.get("kind")==k}; bk[k]={"cases":len(cases),"pass_hat_k":sum(all(by[c]) for c in cases)/len(cases) if cases else 0.0}
-    return {"n_cases":len(by),"k":max((len(x) for x in by.values()),default=0),"n_runs":len(traces),"pass_at_1":pass_at_1(by),"pass_hat_k":pass_hat_k(by),"pass_hat_k_ci95":list(wilson_interval(sum(all(x) for x in by.values()),len(by))),"total_cost_vnd":sum(costs),"cost_per_solved_vnd":cost_per_solved(sum(costs),s),"latency_p50_ms":percentile(lat,50),"latency_p95_ms":percentile(lat,95),"by_kind":bk,"case_pass_hat_k":{k:all(v) for k,v in by.items()}}
+    ci=wilson_interval(sum(all(x) for x in by.values()),len(by))
+    return {"n_cases":len(by),"k":max((len(x) for x in by.values()),default=0),"n_runs":len(traces),"pass_at_1":round(pass_at_1(by),4),"pass_hat_k":pass_hat_k(by),"pass_hat_k_ci95":[round(ci[0],4),round(ci[1],4)],"total_cost_vnd":sum(costs),"cost_per_solved_vnd":cost_per_solved(sum(costs),s),"latency_p50_ms":percentile(lat,50),"latency_p95_ms":percentile(lat,95),"by_kind":bk,"case_pass_hat_k":{k:all(v) for k,v in by.items()}}
